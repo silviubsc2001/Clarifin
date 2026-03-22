@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>CLARIFIN HQ</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#06070D;--c1:#0C0D16;--c2:#12131E;--c3:#181926;--c4:#1E1F2E;
+  --gold:#F59E0B;--go2:#FCD34D;--go3:rgba(245,158,11,0.15);--go4:rgba(245,158,11,0.07);
+  --green:#10B981;--gr2:#34D399;--grg:rgba(16,185,129,0.12);
+  --red:#EF4444;--re2:#F87171;--reg:rgba(239,68,68,0.1);
+  --blue:#3B82F6;--bl2:#60A5FA;--blg:rgba(59,130,246,0.12);
+  --cyan:#06B6D4;
+  --t1:#F5F0E0;--t2:#9E9880;--t3:#4A4535;
+  --b1:rgba(245,158,11,0.15);--b2:rgba(255,255,255,0.06);--b3:rgba(255,255,255,0.03);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--t1);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden;background-image:radial-gradient(ellipse 70% 40% at 50% 0%,rgba(245,158,11,0.06),transparent 65%)}
+::-webkit-scrollbar{width:2px}::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px}
+nav{position:sticky;top:0;z-index:100;background:rgba(6,7,13,0.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--b2);display:flex;overflow-x:auto;scrollbar-width:none;padding:0 4px}
+nav::-webkit-scrollbar{display:none}
+.nt{background:none;border:none;border-bottom:2px solid transparent;padding:13px 12px;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1.5px;color:var(--t3);cursor:pointer;text-transform:uppercase;transition:all .15s;white-space:nowrap;flex-shrink:0}
+.nt.on{color:var(--gold);border-bottom-color:var(--gold)}
+.pg{display:none;padding:18px 16px 50px;max-width:680px;margin:0 auto}
+.pg.on{display:block;animation:fi .2s ease}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.title{font-family:'Syne',sans-serif;font-size:30px;font-weight:800;letter-spacing:-1px;line-height:1;margin-bottom:4px}
+.g{color:var(--gold)}
+.sub{font-family:'DM Mono',monospace;font-size:10px;color:var(--t3);letter-spacing:.5px;margin-bottom:20px}
+.card{background:var(--c1);border:1px solid var(--b2);border-radius:16px;padding:15px;margin-bottom:12px}
+.card-gold{background:var(--c1);border:1px solid var(--b1);border-radius:16px;padding:15px;margin-bottom:12px}
+.card-gr{background:var(--c1);border:1px solid rgba(16,185,129,.2);border-radius:16px;padding:15px;margin-bottom:12px}
+.card-re{background:var(--c1);border:1px solid rgba(239,68,68,.2);border-radius:16px;padding:15px;margin-bottom:12px}
+.card-bl{background:var(--c1);border:1px solid rgba(59,130,246,.2);border-radius:16px;padding:15px;margin-bottom:12px}
+.sl{font-family:'DM Mono',monospace;font-size:9px;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:9px;display:flex;align-items:center;gap:8px}
+.sl::after{content:'';flex:1;height:1px;background:var(--b2)}
+.inp{background:var(--c2);border:1px solid var(--b2);border-radius:10px;padding:9px 12px;color:var(--t1);font-size:12px;font-family:'DM Sans',sans-serif;outline:none;width:100%;transition:border-color .15s}
+.inp:focus{border-color:rgba(245,158,11,.4)}
+.inp::placeholder{color:var(--t3)}
+textarea.inp{resize:vertical;min-height:68px}
+.btn{background:var(--gold);color:#06070D;border:none;border-radius:10px;padding:10px 20px;font-family:'Syne',sans-serif;font-size:13px;font-weight:800;cursor:pointer;transition:all .15s;white-space:nowrap}
+.btn:hover{background:var(--go2)}
+.btn-g{background:transparent;color:var(--t3);border:1px solid var(--b2);border-radius:9px;padding:7px 13px;font-size:10px;cursor:pointer;font-family:'DM Mono',monospace;transition:all .15s}
+.btn-g:hover{color:var(--t1);border-color:var(--t3)}
+.btn-sm{padding:6px 12px;font-size:11px}
+.tag{display:inline-flex;align-items:center;font-family:'DM Mono',monospace;font-size:9px;padding:3px 9px;border-radius:20px;letter-spacing:.5px;border:1px solid}
+.tgo{background:var(--go4);color:var(--gold);border-color:var(--b1)}
+.tgr{background:rgba(16,185,129,.1);color:var(--gr2);border-color:rgba(16,185,129,.2)}
+.tre{background:rgba(239,68,68,.1);color:var(--re2);border-color:rgba(239,68,68,.2)}
+.tbl{background:rgba(59,130,246,.1);color:var(--bl2);border-color:rgba(59,130,246,.2)}
+.tgy{background:var(--b2);color:var(--t3);border-color:var(--b2)}
+.ck{width:22px;height:22px;border-radius:6px;border:1.5px solid var(--t3);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .15s}
+.ck.on{background:var(--gold);border-color:var(--gold)}
+.ck.on::after{content:'✓';font-size:11px;color:#06070D;font-weight:700}
+.hero{background:linear-gradient(135deg,var(--c1),var(--c2));border:1px solid var(--b1);border-radius:22px;padding:24px;margin-bottom:14px;position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;top:-40px;right:-40px;width:180px;height:180px;background:radial-gradient(circle,rgba(245,158,11,.1),transparent 70%);pointer-events:none}
+.hero-big{font-family:'Syne',sans-serif;font-size:58px;font-weight:800;color:var(--gold);line-height:1;letter-spacing:-3px}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.stat{background:var(--c1);border:1px solid var(--b2);border-radius:12px;padding:11px 8px;text-align:center}
+.stat-v{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--t1);line-height:1}
+.stat-l{font-family:'DM Mono',monospace;font-size:8px;color:var(--t3);letter-spacing:1px;text-transform:uppercase;margin-top:3px}
+.phase-tabs{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;margin-bottom:16px;padding-bottom:2px}
+.phase-tabs::-webkit-scrollbar{display:none}
+.ptab{flex-shrink:0;background:transparent;border:1px solid var(--b2);border-radius:20px;padding:6px 13px;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1px;color:var(--t3);cursor:pointer;text-transform:uppercase;transition:all .15s;white-space:nowrap}
+.ptab.on{background:var(--go4);color:var(--gold);border-color:var(--b1)}
+.pi{padding:12px 15px;border-bottom:1px solid var(--b3)}
+.pi:last-child{border-bottom:none}
+.pi-t{font-size:12px;font-weight:600;color:var(--t1);margin-bottom:3px}
+.pi-d{font-size:11px;color:var(--t2);line-height:1.65}
+.prompt-box{background:var(--c2);border:1px solid var(--b1);border-radius:12px;padding:14px;font-size:11px;color:var(--t2);line-height:1.8;font-family:'DM Mono',monospace;margin-bottom:10px;white-space:pre-wrap;word-break:break-word}
+.copy-btn{background:var(--go4);color:var(--gold);border:1px solid var(--b1);border-radius:8px;padding:6px 14px;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.5px;cursor:pointer;transition:all .15s;margin-bottom:14px}
+.div{height:1px;background:var(--b2);margin:13px 0}
+.gap{height:11px}
+@media(max-width:400px){.stats-row{grid-template-columns:1fr 1fr}.hero-big{font-size:44px}}
+</style>
+</head>
+<body>
+<nav>
+  <button class="nt on" id="nt-today" onclick="go('today',this)">Today</button>
+  <button class="nt" id="nt-workflow" onclick="go('workflow',this)">Workflow</button>
+  <button class="nt" id="nt-videos" onclick="go('videos',this)">Videos</button>
+  <button class="nt" id="nt-plan" onclick="go('plan',this)">12M Plan</button>
+  <button class="nt" id="nt-tools" onclick="go('tools',this)">AI Tools</button>
+  <button class="nt" id="nt-money" onclick="go('money',this)">Revenue</button>
+</nav>
+
+<!-- TODAY -->
+<div id="pg-today" class="pg on">
+  <div class="title">CLARIFIN <span class="g">HQ</span></div>
+  <div class="sub" id="today-date">Start: 23 March 2026</div>
+  <div class="hero">
+    <div style="display:flex;align-items:flex-end;gap:20px;margin-bottom:12px">
+      <div>
+        <div style="font-family:'DM Mono',monospace;font-size:9px;color:var(--t3);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px">Day</div>
+        <div class="hero-big" id="day-count">1</div>
+      </div>
+      <div style="flex:1">
+        <div style="font-family:'DM Mono',monospace;font-size:9px;color:var(--t3);margin-bottom:5px;letter-spacing:1px">Progress to 100K</div>
+        <div style="height:6px;background:var(--c4);border-radius:3px;overflow:hidden;margin-bottom:5px"><div id="prog-bar" style="height:100%;background:linear-gradient(90deg,var(--gold),var(--go2));border-radius:3px;transition:width .5s;width:0%"></div></div>
+        <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--t2)" id="subs-display">0 / 100,000 subscribers</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <span class="tag tgo" id="phase-tag">Phase 1 — Foundation</span>
+      <span class="tag tgy" id="week-tag">Week 1</span>
+    </div>
+  </div>
+  <div class="stats-row">
+    <div class="stat"><div class="stat-v" id="st-videos">0</div><div class="stat-l">Videos</div></div>
+    <div class="stat"><div class="stat-v" id="st-subs">0</div><div class="stat-l">Subs</div></div>
+    <div class="stat"><div class="stat-v" id="st-views">0</div><div class="stat-l">Views</div></div>
+    <div class="stat"><div class="stat-v" id="st-rev">€0</div><div class="stat-l">Revenue</div></div>
+  </div>
+  <div class="sl">Update numbers</div>
+  <div class="card">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
+      <input class="inp" id="u-subs" type="number" placeholder="Subscribers">
+      <input class="inp" id="u-views" type="number" placeholder="Total views">
+      <input class="inp" id="u-videos" type="number" placeholder="Videos published">
+      <input class="inp" id="u-rev" type="number" placeholder="Revenue EUR">
+    </div>
+    <button class="btn btn-sm" onclick="saveStats()">Update</button>
+  </div>
+  <div class="sl">Today checklist</div>
+  <div style="background:var(--c1);border:1px solid var(--b2);border-radius:16px;overflow:hidden;margin-bottom:12px" id="today-cl"></div>
+  <div class="sl">Note</div>
+  <div class="card">
+    <textarea class="inp" id="note-inp" placeholder="What did you work on? What is next?" style="width:100%;margin-bottom:8px"></textarea>
+    <div style="display:flex;align-items:center;gap:9px">
+      <button class="btn-g" onclick="saveNote()">Save</button>
+      <span style="font-size:10px;color:var(--green)" id="note-ok"></span>
+    </div>
+  </div>
+</div>
+
+<!-- WORKFLOW -->
+<div id="pg-workflow" class="pg">
+  <div class="title">WEEKLY <span class="g">WORKFLOW</span></div>
+  <div class="sub">1-2h per day adapted to your schedule</div>
+  <div class="card-gold" style="padding:16px;margin-bottom:14px">
+    <div style="font-size:13px;color:var(--t1);font-weight:600;margin-bottom:5px">One video per week. Every week. No exceptions.</div>
+    <div style="font-size:12px;color:var(--t2);line-height:1.7">52 videos in 52 weeks. The number of Sundays you sit down and produce when you could choose not to — that decides everything.</div>
+  </div>
+  <div class="sl">Monday — Research (20 min)</div>
+  <div class="card">
+    <div style="font-size:11px;color:var(--t2);line-height:1.8">1. TubeBuddy keyword research — volume + competition check<br>2. Google topic — read top 3 results — note surprising facts<br>3. IRS.gov / Investopedia / official sources for real data<br>4. Write 5-7 bullet points in Notes — script skeleton</div>
+  </div>
+  <div class="sl">Tuesday — Script with ChatGPT Pro (30 min)</div>
+  <div class="card">
+    <div style="font-size:11px;color:var(--t2);line-height:1.8">1. Use Standard Prompt from AI Tools tab<br>2. ChatGPT generates ~1,400 word skeleton in 2 min<br>3. You edit 20 min — adjust tone, add perspective<br>4. Add 2-3 paragraphs of YOUR human insight<br>5. Add disclaimer: "This video is for educational purposes only."</div>
+  </div>
+  <div class="sl">Wednesday — Voiceover ElevenLabs (15 min)</div>
+  <div class="card">
+    <div style="font-size:11px;color:var(--t2);line-height:1.8">1. Paste script into ElevenLabs — voice: Adam or Daniel<br>2. Generate audio (~10 min for a 10 min video)<br>3. Listen once — regenerate problem sentences only<br>4. Export MP3 — done in 15 min</div>
+  </div>
+  <div class="sl">Thursday — Edit with Media Labs (30 min)</div>
+  <div class="card">
+    <div style="font-size:11px;color:var(--t2);line-height:1.8">1. Import audio to Media Labs — AI generates video with stock footage<br>2. Review B-roll — replace anything generic<br>3. Add Canva infographics at key data points<br>4. Add text overlays for key phrases<br>5. Background music: -15dB ambient only</div>
+  </div>
+  <div class="sl">Friday — Upload (20 min)</div>
+  <div class="card">
+    <div style="font-size:11px;color:var(--t2);line-height:1.8">1. Thumbnail: Canva — navy bg, gold text, max 5 words<br>2. Title: keyword first, then hook<br>3. Description: keywords + disclaimer + Beehiiv link + affiliate links<br>4. Schedule: Tuesday 10AM EST — peak US traffic<br>5. Create 1 Short from best 60 seconds of video</div>
+  </div>
+  <div class="sl">Rules — non-negotiable</div>
+  <div style="background:var(--c1);border:1px solid var(--b2);border-radius:14px;overflow:hidden">
+    <div class="pi"><div class="pi-t">Never check analytics in first 48h after upload</div><div class="pi-d">The number will disappoint. The algorithm needs time to test your content. Check on day 3.</div></div>
+    <div class="pi"><div class="pi-t">Never change niche for 12 months</div><div class="pi-d">Finance and Legal. That is it. No pivoting. No lifestyle content. One year of focus.</div></div>
+    <div class="pi"><div class="pi-t">Reply to every comment in first 24h</div><div class="pi-d">The algorithm rewards engagement. Every reply is a signal that your video is worth distributing.</div></div>
+    <div class="pi"><div class="pi-t">Weekend afternoons are yours</div><div class="pi-d">Saturday and Sunday afternoon — offline. No production after 12h of work. Energy for Sunday research depends on Saturday rest.</div></div>
+  </div>
+</div>
+
+<!-- VIDEOS -->
+<div id="pg-videos" class="pg">
+  <div class="title">52 <span class="g">VIDEOS</span></div>
+  <div class="sub">Validated topics in order — SEO confirmed — RPM optimized</div>
+  <div class="card-gold" style="padding:13px;margin-bottom:14px">
+    <div style="font-size:11px;color:var(--t2);line-height:1.65">First 20 mapped out. After video 20 you produce based on what YOUR audience requests. Never deviate from Finance and Legal in year 1.</div>
+  </div>
+  <div id="videos-list"></div>
+</div>
+
+<!-- 12M PLAN -->
+<div id="pg-plan" class="pg">
+  <div class="title">12 MONTH <span class="g">PLAN</span></div>
+  <div class="sub">23 March 2026 to 23 March 2027 — Target: 100K subscribers</div>
+  <div class="card-gold" style="padding:16px;margin-bottom:14px">
+    <div style="font-size:12px;color:var(--t1);font-weight:600;margin-bottom:4px">Conservative: 60K-80K. Realistic: 80K-100K. Optimistic: 100K+</div>
+    <div style="font-size:11px;color:var(--t2);line-height:1.65">All three assume: 52 videos published + consistent quality + 4 revenue streams active. One video hitting 500K views can compress the entire timeline to 6 months.</div>
+  </div>
+  <div class="phase-tabs" id="phase-tabs"></div>
+  <div id="plan-content"></div>
+</div>
+
+<!-- AI TOOLS -->
+<div id="pg-tools" class="pg">
+  <div class="title">AI <span class="g">STACK</span></div>
+  <div class="sub">ChatGPT Pro + Claude Pro + ElevenLabs + Media Labs</div>
+  <div class="card-gold" style="padding:14px;margin-bottom:14px">
+    <div style="font-size:12px;color:var(--t2);line-height:1.65">ChatGPT Pro + Claude Pro + ElevenLabs + Media Labs = what a team of 4 used to cost $10K/month to do. You have it all. Use every tool every week.</div>
+  </div>
+  <div class="sl">ChatGPT Pro — Standard Script Prompt</div>
+  <div class="prompt-box">Write a YouTube video script about '[TOPIC]'.
+
+Channel: CLARIFIN — faceless educational channel explaining finance and legal systems simply for a global audience.
+
+Tone: investigative journalist who just discovered something important. NOT a financial advisor — an educated person explaining what they researched.
+
+Structure:
+1. Hook (30s): Surprising stat or counterintuitive fact. No intros.
+2. The Problem (1 min): Why it matters. Real numbers.
+3. Deep Explanation (5-7 min): Simple. Analogies. Real sources.
+4. Real Examples (1-2 min): 2-3 concrete examples with numbers.
+5. Actionable Takeaway (1 min): What can they do right now.
+6. CTA (30s): Subscribe + Beehiiv newsletter link.
+
+Requirements:
+- Cite real sources (IRS.gov, FTC, academic studies)
+- Disclaimer: "This video is for educational purposes only."
+- Length: ~1,400 words
+- No motivational language. No fluff. Every sentence earns its place.</div>
+  <button class="copy-btn" id="btn-script" onclick="cp('btn-script', document.querySelector('.prompt-box').textContent)">Copy Script Prompt</button>
+
+  <div class="sl">Claude Pro — Deep Research Prompt</div>
+  <div class="prompt-box" id="research-prompt">I am creating a YouTube video about '[TOPIC]' for CLARIFIN, a finance and legal education channel.
+
+Please provide:
+1. The 5 most surprising facts about this topic that most people do not know
+2. Real statistics with sources (IRS, FTC, academic studies, government data)
+3. 3 real-world examples or case studies
+4. Common misconceptions to debunk
+5. The most important actionable thing viewers can do after watching
+
+Keep it factual. Cite sources. I will verify everything before publishing.</div>
+  <button class="copy-btn" id="btn-research" onclick="cp('btn-research', document.getElementById('research-prompt').textContent)">Copy Research Prompt</button>
+
+  <div class="sl">ChatGPT Pro — Thumbnail Text Generator</div>
+  <div class="prompt-box" id="thumb-prompt">Give me 5 thumbnail text options for a YouTube video titled '[YOUR TITLE]'.
+
+Rules:
+- Maximum 5 words
+- Must create curiosity or shock
+- Must be truthful — no clickbait
+- Works with navy blue background and gold text
+
+Examples that work:
+"THE TAX TRICK YOU DONT KNOW"
+"$40K MISTAKE IN YOUR CONTRACT"
+"YOUR LANDLORD IS LYING TO YOU"
+
+Channel: Finance and Legal Education. Target: US/UK/AU/CA audience aged 25-45.</div>
+  <button class="copy-btn" id="btn-thumb" onclick="cp('btn-thumb', document.getElementById('thumb-prompt').textContent)">Copy Thumbnail Prompt</button>
+
+  <div class="sl">ElevenLabs — Voice settings</div>
+  <div class="card">
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="display:flex;justify-content:space-between;padding-bottom:8px;border-bottom:1px solid var(--b2)"><span style="font-size:12px;color:var(--t1)">Recommended voices</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--gold)">Adam · Daniel · Josh</span></div>
+      <div style="display:flex;justify-content:space-between;padding-bottom:8px;border-bottom:1px solid var(--b2)"><span style="font-size:12px;color:var(--t1)">Stability</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--t2)">0.5 to 0.6</span></div>
+      <div style="display:flex;justify-content:space-between;padding-bottom:8px;border-bottom:1px solid var(--b2)"><span style="font-size:12px;color:var(--t1)">Similarity boost</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--t2)">0.75</span></div>
+      <div style="display:flex;justify-content:space-between"><span style="font-size:12px;color:var(--t1)">Style</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--t2)">0 — authoritative, not expressive</span></div>
+    </div>
+  </div>
+
+  <div class="sl">Thumbnail formula — Canva</div>
+  <div class="card">
+    <div style="font-size:11px;color:var(--t2);line-height:1.8">Background: Navy #0D1B2A<br>Text: Gold #B8860B — max 5 words — bold high contrast<br>Visual: Official document, chart, or icon (pixelated = curiosity)<br>CLARIFIN logo: bottom right, small<br>No face needed — icons outperform faces in finance niche<br><br>Winning formulas:<br>"THE [THING] YOU DONT KNOW"<br>"$[NUMBER] [MISTAKE]"<br>"YOUR [INSTITUTION] IS [VERBING] YOU"</div>
+  </div>
+</div>
+
+<!-- REVENUE -->
+<div id="pg-money" class="pg">
+  <div class="title">REVENUE <span class="g">TRACKER</span></div>
+  <div class="sub">4 streams building simultaneously</div>
+  <div class="card-gold" style="padding:16px;margin-bottom:14px">
+    <div style="font-family:'DM Mono',monospace;font-size:9px;color:var(--gold);letter-spacing:1px;text-transform:uppercase;margin-bottom:5px">12-month target</div>
+    <div style="font-family:'Syne',sans-serif;font-size:44px;font-weight:800;color:var(--gold);letter-spacing:-1px;line-height:1">€100,000</div>
+    <div style="font-size:11px;color:var(--t2);margin-top:5px">Conservative: €50-70K · Realistic: €70-100K · 4 streams active</div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px">
+    <div class="card-gr" style="text-align:center"><div style="font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--gr2)" id="rev-adsense">€0</div><div style="font-family:'DM Mono',monospace;font-size:8px;color:var(--t3);letter-spacing:1px;margin-top:3px">AdSense</div></div>
+    <div class="card-bl" style="text-align:center"><div style="font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--bl2)" id="rev-affiliate">€0</div><div style="font-family:'DM Mono',monospace;font-size:8px;color:var(--t3);letter-spacing:1px;margin-top:3px">Affiliate</div></div>
+    <div class="card-gold" style="text-align:center"><div style="font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--gold)" id="rev-ugc">€0</div><div style="font-family:'DM Mono',monospace;font-size:8px;color:var(--t3);letter-spacing:1px;margin-top:3px">UGC Brands</div></div>
+    <div class="card" style="text-align:center;border-color:rgba(6,182,212,.2)"><div style="font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--cyan)" id="rev-products">€0</div><div style="font-family:'DM Mono',monospace;font-size:8px;color:var(--t3);letter-spacing:1px;margin-top:3px">Products</div></div>
+  </div>
+  <div class="sl">Update revenue</div>
+  <div class="card" style="margin-bottom:14px">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
+      <input class="inp" id="r-adsense" type="number" placeholder="AdSense EUR">
+      <input class="inp" id="r-affiliate" type="number" placeholder="Affiliate EUR">
+      <input class="inp" id="r-ugc" type="number" placeholder="UGC EUR">
+      <input class="inp" id="r-products" type="number" placeholder="Products EUR">
+    </div>
+    <button class="btn btn-sm" onclick="saveRev()">Update</button>
+  </div>
+  <div class="sl">When each stream activates</div>
+  <div style="background:var(--c1);border:1px solid var(--b2);border-radius:14px;overflow:hidden;margin-bottom:14px">
+    <div class="pi"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px"><div class="pi-t" style="margin-bottom:0">Affiliate links</div><span class="tag tgo">Month 1</span></div><div class="pi-d">Personal Capital ($50-100/signup), Wise, NordVPN. Add from video 1. Passive from day one.</div></div>
+    <div class="pi"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px"><div class="pi-t" style="margin-bottom:0">AdSense YPP</div><span class="tag tgy">Month 3-4</span></div><div class="pi-d">1,000 subs + 4,000h watch time. RPM finance: $10-25. Start: €50-200/month.</div></div>
+    <div class="pi"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px"><div class="pi-t" style="margin-bottom:0">UGC brand deals</div><span class="tag tbl">Month 3-4</span></div><div class="pi-d">Revolut, N26, Trade Republic, Wealthsimple. JoinBrands.com profile. First 3 videos free for portfolio. Then €100-400/video.</div></div>
+    <div class="pi"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px"><div class="pi-t" style="margin-bottom:0">Digital products</div><span class="tag tgy">Month 8-9</span></div><div class="pi-d">Tax Checklist Pack €17-27. Finance Starter Kit €37-47. CLARIFIN Academy €97-127. Only after 500+ email subscribers.</div></div>
+  </div>
+  <div class="sl">Best affiliate programs</div>
+  <div style="background:var(--c1);border:1px solid var(--b2);border-radius:14px;overflow:hidden">
+    <div class="pi"><div style="display:flex;justify-content:space-between"><span style="font-size:12px;color:var(--t1)">Personal Capital / Empower</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--gold)">$50-100/signup</span></div></div>
+    <div class="pi"><div style="display:flex;justify-content:space-between"><span style="font-size:12px;color:var(--t1)">Wise (TransferWise)</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--gold)">€10-30/signup</span></div></div>
+    <div class="pi"><div style="display:flex;justify-content:space-between"><span style="font-size:12px;color:var(--t1)">NordVPN / ExpressVPN</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--gold)">$40-70/signup</span></div></div>
+    <div class="pi"><div style="display:flex;justify-content:space-between"><span style="font-size:12px;color:var(--t1)">Wealthsimple / M1 Finance</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--gold)">$20-50/signup</span></div></div>
+    <div class="pi"><div style="display:flex;justify-content:space-between"><span style="font-size:12px;color:var(--t1)">Incognito / Identity Guard</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--gold)">$30-60/signup</span></div></div>
+  </div>
+</div>
+
+<script>
+const KEY='clf_v2';
+let S={},cp_phase=1;
+const START=new Date('2026-03-23');
+
+function ld(){
+  try{S=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){S={}}
+  S.stats=S.stats||{subs:0,views:0,videos:0,rev:0};
+  S.rev=S.rev||{adsense:0,affiliate:0,ugc:0,products:0};
+  S.cl=S.cl||{};S.notes=S.notes||{};
+}
+function sv(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function td(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+
+function go(id,el){
+  document.querySelectorAll('.pg').forEach(function(p){p.classList.remove('on');});
+  document.querySelectorAll('.nt').forEach(function(t){t.classList.remove('on');});
+  document.getElementById('pg-'+id).classList.add('on');
+  el.classList.add('on');
+  window.scrollTo(0,0);
+  if(id==='today')renderToday();
+  if(id==='videos')renderVideos();
+  if(id==='plan')renderPlanPage();
+  if(id==='money')renderMoney();
+}
+
+var DAILY_CL=[
+  {id:'work',t:'Script / record / edit progress',s:'Any step forward counts'},
+  {id:'shorts',t:'Create or schedule 1 Short',s:'60s from current video'},
+  {id:'comments',t:'Reply to all comments',s:'First 24h — algorithm signal'},
+  {id:'analytics',t:'Check YouTube Studio',s:'Not within 48h of upload'},
+];
+
+function renderToday(){
+  var now=new Date();
+  document.getElementById('today-date').textContent=now.toLocaleDateString('en-US',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  var days=Math.max(1,Math.floor((now-START)/86400000)+1);
+  var week=Math.ceil(days/7);
+  document.getElementById('day-count').textContent=days;
+  document.getElementById('week-tag').textContent='Week '+week;
+  var subs=S.stats.subs||0;
+  var pct=Math.min(100,(subs/100000)*100);
+  document.getElementById('prog-bar').style.width=pct+'%';
+  document.getElementById('subs-display').textContent=subs.toLocaleString()+' / 100,000 subscribers';
+  document.getElementById('st-subs').textContent=subs>=1000?Math.round(subs/100)/10+'K':subs;
+  document.getElementById('st-views').textContent=(S.stats.views||0)>=1000?Math.round((S.stats.views||0)/100)/10+'K':(S.stats.views||0);
+  document.getElementById('st-videos').textContent=S.stats.videos||0;
+  document.getElementById('st-rev').textContent='€'+(S.stats.rev||0).toLocaleString();
+  var ph=subs<1000?'Phase 1 — Foundation':subs<5000?'Phase 2 — Traction':subs<20000?'Phase 3 — Growth':subs<50000?'Phase 4 — Scale':'Phase 5 — Harvest';
+  document.getElementById('phase-tag').textContent=ph;
+  var cl=document.getElementById('today-cl');cl.innerHTML='';
+  DAILY_CL.forEach(function(item,i){
+    var k='cl_'+td()+'_'+item.id;var done=!!S.cl[k];
+    var div=document.createElement('div');
+    div.style.cssText='display:flex;gap:12px;align-items:flex-start;padding:12px 14px;'+(i<DAILY_CL.length-1?'border-bottom:1px solid var(--b3);':'')+'cursor:pointer';
+    div.innerHTML='<div class="ck '+(done?'on':'')+'" onclick="toggleCl(\''+item.id+'\')"></div><div><div style="font-size:12px;color:'+(done?'var(--t3)':'var(--t1)')+';font-weight:500;'+(done?'text-decoration:line-through;':'')+'">'+(item.t)+'</div><div style="font-size:10px;color:var(--t3);font-family:\'DM Mono\',monospace">'+item.s+'</div></div>';
+    cl.appendChild(div);
+  });
+  document.getElementById('note-inp').value=S.notes[td()]||'';
+}
+
+function toggleCl(id){var k='cl_'+td()+'_'+id;S.cl[k]=!S.cl[k];sv();renderToday();}
+
+function saveStats(){
+  [['u-subs','subs'],['u-views','views'],['u-videos','videos'],['u-rev','rev']].forEach(function(pair){
+    var v=parseInt(document.getElementById(pair[0]).value);
+    if(!isNaN(v))S.stats[pair[1]]=v;
+    document.getElementById(pair[0]).value='';
+  });
+  sv();renderToday();
+}
+
+function saveNote(){S.notes[td()]=document.getElementById('note-inp').value;sv();var el=document.getElementById('note-ok');el.textContent='Saved';setTimeout(function(){el.textContent='';},2000);}
+
+var VIDEOS=[
+  {n:1,title:'How Income Tax Actually Works (What Schools Never Taught You)',sub:'Tax',rpm:'$15-25',kw:'how income tax works',note:'Everyone pays taxes. Nobody understands them. Research: IRS.gov Publication 17. Start here.'},
+  {n:2,title:'The Compound Interest Trap: Why Your Savings Account Is Lying to You',sub:'Finance',rpm:'$10-15',kw:'compound interest explained',note:'Counterintuitive angle — savings accounts advertise compound interest but deliver almost nothing.'},
+  {n:3,title:"What Banks Don't Want You to Know About Credit Scores",sub:'Finance',rpm:'$10-15',kw:'how credit scores work',note:'FICO model. 5 factors. Most people optimize for the wrong ones.'},
+  {n:4,title:'Tenant Rights: What Your Landlord Can and Cannot Do',sub:'Legal',rpm:'$12-20',kw:'tenant rights explained',note:'High search volume. Universal appeal. Source: HUD.gov and state guides.'},
+  {n:5,title:'The Emergency Fund Lie: How Much You Actually Need',sub:'Finance',rpm:'$10-15',kw:'emergency fund how much',note:'Debunk the 3-6 months myth. Real calculation based on job stability.'},
+  {n:6,title:'How the IRS Really Decides to Audit You',sub:'Tax',rpm:'$20-25',kw:'IRS audit triggers',note:'Fear + curiosity. Real data from IRS Statistics of Income report.'},
+  {n:7,title:'Your Employment Contract: Clauses That Can Destroy Your Career',sub:'Legal',rpm:'$12-18',kw:'employment contract clauses',note:'Non-compete, NDA, arbitration clauses. Things people sign without reading.'},
+  {n:8,title:'Index Funds vs Actively Managed Funds: The Data After 30 Years',sub:'Investing',rpm:'$12-18',kw:'index funds vs managed funds',note:'S&P 500 data. SPIVA report. Let the data speak. Very shareable.'},
+  {n:9,title:"How Freelancers Are Legally Supposed to Pay Taxes (Most Don't)",sub:'Tax',rpm:'$18-25',kw:'freelancer taxes explained',note:'Self-employment tax. Quarterly payments. Business deductions. Massive pain point.'},
+  {n:10,title:"The 50/30/20 Rule: Does It Actually Work? (With Real Math)",sub:'Finance',rpm:'$10-15',kw:'50 30 20 budget rule',note:'Challenge the rule with real numbers. High vs low median income reality check.'},
+  {n:11,title:'How to Read Your Pay Stub (All Those Deductions Explained)',sub:'Tax',rpm:'$12-18',kw:'pay stub deductions explained',note:'FICA, federal, state, pre-tax deductions. Universal — everyone has a pay stub.'},
+  {n:12,title:'Small Claims Court: How to Sue Someone and Actually Win',sub:'Legal',rpm:'$15-20',kw:'how to file small claims court',note:'Step-by-step. Dollar limits by state. Evidence tips. High search intent.'},
+  {n:13,title:'What Happens to Your Money When You Die (Estate Planning)',sub:'Legal',rpm:'$18-25',kw:'estate planning basics',note:'Probate, wills, beneficiaries. High RPM. Appeals to 30-50 age group.'},
+  {n:14,title:'The Real Cost of Credit Card Debt (How Banks Design the Trap)',sub:'Finance',rpm:'$12-18',kw:'credit card debt interest',note:'APR math. Minimum payment trap. Real calculations that shock people.'},
+  {n:15,title:"How LLC Actually Protects You (And When It Doesn't)",sub:'Business',rpm:'$15-22',kw:'LLC protection explained',note:'Piercing the corporate veil. What LLCs do not protect against. Real court cases.'},
+  {n:16,title:'Roth IRA vs Traditional IRA: The Decision That Could Cost You $200K',sub:'Investing',rpm:'$15-20',kw:'roth ira vs traditional ira',note:'Tax bracket math. Real scenarios. Dollar differences over 30 years.'},
+  {n:17,title:'How the Federal Reserve Controls Your Money',sub:'Economics',rpm:'$12-18',kw:'how federal reserve works',note:'Interest rates, inflation, monetary policy. Make it tangible with real examples.'},
+  {n:18,title:"Your Landlord's Tricks to Keep Your Security Deposit (And How to Beat Them)",sub:'Legal',rpm:'$12-18',kw:'security deposit rights',note:'Normal wear vs damage. Documentation. Demand letters. Small claims.'},
+  {n:19,title:'How Crypto Is Actually Taxed (The IRS Rules Nobody Talks About)',sub:'Tax',rpm:'$20-28',kw:'crypto taxes IRS',note:'Highest RPM topic. Capital gains, staking, DeFi. Massive confusion = massive views.'},
+  {n:20,title:'The Legal Loopholes Rich People Use That Are Completely Legal',sub:'Tax',rpm:'$20-28',kw:'legal tax loopholes',note:'Step-up basis, buy-borrow-die, charitable trusts. Aspirational and educational.'},
+];
+
+function renderVideos(){
+  var list=document.getElementById('videos-list');list.innerHTML='';
+  VIDEOS.forEach(function(v){
+    var done=(S.stats.videos||0)>=v.n;
+    var div=document.createElement('div');
+    div.style.cssText='background:var(--c1);border:1px solid '+(done?'rgba(16,185,129,.2)':'var(--b2)')+';border-radius:14px;padding:14px;margin-bottom:9px;opacity:'+(done?'0.45':'1');
+    div.innerHTML='<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px"><div style="font-family:\'DM Mono\',monospace;font-size:9px;color:'+(done?'var(--gr2)':'var(--gold)')+';letter-spacing:1px">'+(done?'DONE':'VIDEO')+' #'+v.n+'</div><div style="display:flex;gap:5px"><span class="tag tgy">'+v.sub+'</span><span class="tag tgo">'+v.rpm+'</span></div></div><div style="font-size:13px;color:var(--t1);font-weight:600;margin-bottom:4px;line-height:1.4">'+v.title+'</div><div style="font-size:10px;color:var(--t3);font-family:\'DM Mono\',monospace;margin-bottom:5px">Keyword: '+v.kw+'</div><div style="font-size:11px;color:var(--t2);line-height:1.6">'+v.note+'</div>';
+    list.appendChild(div);
+  });
+}
+
+var PHASES=[
+  {n:1,days:'Month 1-2',title:'FOUNDATION',sub:'First 8 videos. First subscribers. Build the machine.',color:'var(--gold)',
+   kpis:[{l:'Videos',v:'8'},{l:'Subs',v:'0→500'},{l:'Revenue',v:'€0-50'},{l:'Email',v:'0→100'}],
+   focus:'ElevenLabs is running. ChatGPT Pro is ready. YouTube channel exists. The only thing missing is execution. Your first video goes live this week. Not next week. This week.',
+   sections:[
+     {label:'CLARIFIN',color:'var(--gold)',items:[
+       {t:'Week 1: First video live — How Income Tax Works',d:'Research 20 min on IRS.gov. ChatGPT Pro script 30 min. ElevenLabs voice 15 min. Media Labs video 30 min. Canva thumbnail 15 min. Total: under 2 hours. Publish Tuesday 10AM EST.'},
+       {t:'Set up affiliate links immediately',d:'Personal Capital, Wise, NordVPN. Add to every description from video 1. You earn nothing at first. The links need to age.'},
+       {t:'Beehiiv newsletter setup',d:'Create account. Free tier. Lead magnet: The 10 Tax Deductions Most People Miss — 1 page PDF, done in 30 min with Claude Pro. Link in every description.'},
+       {t:'Videos 2-8: one per week without exception',d:'Compound Interest, Credit Scores, Tenant Rights, Emergency Fund, IRS Audit, Employment Contract, Index Funds. Follow the workflow. No skipping.'},
+       {t:'3 Shorts per week from each video',d:'Best 60 seconds. Add text overlay in CapCut free. Publish daily. Shorts feed subscribers to main channel.'},
+     ]},
+     {label:'REVENUE ACTIONS',color:'var(--gr2)',items:[
+       {t:'Affiliate links in every description from day 1',d:'Not aggressive. Just: Tools I recommend — Wise link, Personal Capital link. Passive from day 1.'},
+       {t:'JoinBrands.com profile created',d:'Upload your 3 best videos as portfolio. Target: Revolut, N26, Trade Republic. First UGC deals come month 3-4.'},
+     ]},
+     {label:'RULES FOR THIS PHASE',color:'var(--re2)',items:[
+       {t:'Never check analytics in first 48h after upload',d:'The number disappoints every time. Algorithm needs time to test your content. Check on day 3.'},
+       {t:'Never change niche',d:'Finance and Legal. 12 months. No pivoting. No lifestyle content. One year of focus builds an audience that trusts you.'},
+     ]},
+   ],
+   warning:'Enthusiasm is at 100% right now. Good. Produce more than the plan asks. Week 1 momentum sets the tone for everything that follows.'},
+  {n:2,days:'Month 3-4',title:'TRACTION',sub:'First 1K subs. YPP application. First brand deals.',color:'var(--cyan)',
+   kpis:[{l:'Videos',v:'16'},{l:'Subs',v:'500→2K'},{l:'Revenue',v:'€250-900'},{l:'Watch',v:'4K hours'}],
+   focus:'First doubt arrives around week 6-8. Views feel low. Nobody seems to care. This is normal. 100% of successful creators went through this exact phase. The algorithm is still learning your content. You keep going.',
+   sections:[
+     {label:'CLARIFIN',color:'var(--gold)',items:[
+       {t:'Videos 9-16: Tax, Investing, Legal mix',d:'Freelancer Taxes, 50/30/20 Rule, Pay Stub, Small Claims Court, Estate Planning, Credit Card Debt, LLC Protection, Roth vs Traditional IRA.'},
+       {t:'A/B test thumbnails with TubeBuddy',d:'TubeBuddy Basic 9 USD per month. Test 2 thumbnail variations per video. The first 5 videos get new thumbnails based on what worked. Change packaging, not content.'},
+       {t:'Apply for YPP immediately when eligible',d:'1,000 subscribers and 4,000 watch hours. Or 500 subscribers and 3M Shorts views. Track weekly. Apply the moment you qualify.'},
+       {t:'Beehiiv first newsletter edition',d:'Weekly: 1 insight from the video plus 1 tax or legal tip they can use today. Short. Valuable. Links back to your video.'},
+     ]},
+     {label:'FIRST MONEY',color:'var(--gr2)',items:[
+       {t:'First UGC brand outreach',d:'Email to Revolut, N26, Trade Republic, Wealthsimple marketing teams. Subject: Finance creator, 1K subscribers, 90% finance audience. Attach channel link and 3 best videos.'},
+       {t:'AdSense activates after YPP approval',d:'First AdSense payment: 50-200 EUR per month at this stage. RPM finance: $10-25 per 1,000 views. Small now. Compounds every month.'},
+     ]},
+   ],
+   warning:'The plateau. Algorithm is not picking you up yet. Do not change niche. Change thumbnails and titles on your first 5 videos. That is all you do.'},
+  {n:3,days:'Month 5-6',title:'ACCELERATION',sub:'First viral video. UGC retainers. 10K target.',color:'var(--green)',
+   kpis:[{l:'Videos',v:'24'},{l:'Subs',v:'2K→10K'},{l:'Revenue',v:'€1.2K-4K'},{l:'Email',v:'300-500'}],
+   focus:'One video hits. It might be video 12 or video 22. You do not know which one. This is exactly why you publish every week without exception. When one explodes you immediately make 2 follow-up videos on the same topic.',
+   sections:[
+     {label:'CLARIFIN',color:'var(--gold)',items:[
+       {t:'Videos 17-24: Case studies and investigative format',d:'"How Company X Lost $50M Over a Contract Clause" — this format goes viral. Real lawsuits. Real financial disasters. Investigative storytelling has the highest watch time of any format.'},
+       {t:'When a video hits — immediately make 2 follow-ups',d:'Same topic, different angle. The algorithm pushes them to the audience that already watched the first one. Capitalize every time this happens.'},
+       {t:'Upgrade to Epidemic Sound 15 EUR per month',d:'Royalty-free music. No copyright strikes. Essential for long-term monetization. Better production quality lifts watch time.'},
+     ]},
+     {label:'REVENUE COMPOUNDING',color:'var(--gr2)',items:[
+       {t:'UGC retainer proposal',d:'If a brand bought 2 or more videos: propose a retainer of 5 videos per month for 1,500 EUR fixed. More stable than per-project. Target 2-3 retainer clients.'},
+       {t:'AdSense plus Affiliate compounding',d:'At 5K views per video times 2 videos per week times $15 RPM equals roughly 1,500 EUR per month AdSense. Affiliate adds 300-500 EUR. Total passive: 1,800-2,000 EUR per month.'},
+     ]},
+   ],
+   warning:'Do not launch products yet. Wait until 500 plus email subscribers. A small list means small sales means discouragement. Build the list first.'},
+  {n:4,days:'Month 7-9',title:'SCALE',sub:'30K-50K subs. Products launching. 5K EUR per month.',color:'var(--blue)',
+   kpis:[{l:'Videos',v:'36'},{l:'Subs',v:'10K→50K'},{l:'Revenue',v:'€3K-9K/mo'},{l:'Email',v:'500-800'}],
+   focus:'Multiple revenue streams are now running simultaneously. One video lands every week. Brands reach out to you instead of you reaching out to them. The compounding phase has started.',
+   sections:[
+     {label:'CLARIFIN',color:'var(--gold)',items:[
+       {t:'Videos 25-36: Investing deep dives',d:'Index funds, ETFs, real estate investing, business structures, international tax. High RPM topics. Audience is more financially sophisticated now and will stay longer.'},
+       {t:'Launch Tax Basics Checklist Pack — 17 to 27 EUR',d:'5 printable PDFs. Build with Claude Pro in 2 hours. Sell on Gumroad. Launch to email list first. 500 subscribers times 5% times 20 EUR equals 500 EUR minimum.'},
+       {t:'Sponsorship outreach at 20K subscribers',d:'Direct outreach to fintech marketing teams. Rates: 500-2,000 EUR per integration. One per month equals significant additional stable revenue.'},
+     ]},
+     {label:'MONTH 9 REVENUE TARGET',color:'var(--gr2)',items:[
+       {t:'Multiple streams active simultaneously',d:'AdSense: 500-1,500 EUR. Affiliate: 400-800 EUR. UGC: 1,200-3,000 EUR. Products: 400-1,500 EUR. Sponsorships: 500-2,000 EUR. Total: 3,000-8,800 EUR per month.'},
+     ]},
+   ],
+   warning:'Do not start a second channel. Do not launch a podcast. Do not build 5 products. One channel done exceptionally beats 5 channels done mediocrely.'},
+  {n:5,days:'Month 10-12',title:'HARVEST',sub:'100K target. 8-15K EUR per month. Year 2 planning.',color:'var(--gold)',
+   kpis:[{l:'Videos',v:'52'},{l:'Subs',v:'50K→100K'},{l:'Revenue',v:'€8K-21K/mo'},{l:'Cumulative',v:'€60K-100K'}],
+   focus:'The Silver Play Button. The year of work crystallizes here. Brands come to you. Audience trusts you. Email list converts. Every single video you ever published is still working for you every day.',
+   sections:[
+     {label:'CLARIFIN',color:'var(--gold)',items:[
+       {t:'Videos 37-52: Flagship series',d:'The Complete Guide to [Topic] — longer format, 20-30 min, highest watch time. How the 2008 Crisis Happened and Why It Matters Now — investigative documentary style. These define the channel forever.'},
+       {t:'Launch CLARIFIN Academy — 97 to 127 EUR',d:'Mini-course: 6 modules, video lessons, templates. Build with Claude Pro. Launch to 800 plus email list. 40 sales times 100 EUR equals 4,000 EUR from one email.'},
+       {t:'Negotiate first major sponsorship',d:'At 50K subscribers: 2,000-5,000 EUR per video integration. One per month minimum. Annual value from sponsorships alone: 24,000-60,000 EUR.'},
+     ]},
+     {label:'YEAR 2 PLAN',color:'var(--gr2)',items:[
+       {t:'Hire an editor — focus only on research and script',d:'Output doubles. Revenue per video stays the same. Time invested halves. This is the leverage point that turns a channel into a business.'},
+       {t:'The honest truth about month 12',d:'52 Sundays. That is the year. 52 times you sat down and produced when you could have chosen not to. The Silver Play Button is not given to talented people. It is given to consistent people.'},
+     ]},
+   ],
+   warning:'Register Gewerbe (~26 EUR) before first income if in Germany. Consult a Steuerberater when you pass 1,000 EUR per month. Plan taxes from month 1, not month 12.'},
+];
+
+function renderPlanPage(){
+  var tabs=document.getElementById('phase-tabs');tabs.innerHTML='';
+  PHASES.forEach(function(ph){
+    var btn=document.createElement('button');
+    btn.className='ptab'+(ph.n===cp_phase?' on':'');
+    btn.textContent=ph.days;
+    btn.onclick=(function(n){return function(){cp_phase=n;renderPlanPage();window.scrollTo(0,60);};})(ph.n);
+    tabs.appendChild(btn);
+  });
+
+  var ph=PHASES[cp_phase-1];
+  var content=document.getElementById('plan-content');
+
+  var kpisHTML=ph.kpis.map(function(k){return '<div style="background:var(--c3);border-radius:9px;padding:8px 11px;text-align:center"><div style="font-family:\'Syne\',sans-serif;font-size:16px;font-weight:700;line-height:1;color:'+ph.color+'">'+k.v+'</div><div style="font-family:\'DM Mono\',monospace;font-size:8px;color:var(--t3);letter-spacing:.5px;text-transform:uppercase;margin-top:2px">'+k.l+'</div></div>';}).join('');
+
+  var sectionsHTML=ph.sections.map(function(s){
+    var items=s.items.map(function(item,i){
+      return '<div class="pi"'+(i===s.items.length-1?' style="border-bottom:none"':'')+"><div class='pi-t'>"+item.t+"</div><div class='pi-d'>"+item.d+"</div></div>";
+    }).join('');
+    return '<div style="margin-bottom:12px"><div class="sl" style="color:'+s.color+'">'+s.label+'</div><div style="background:var(--c1);border:1px solid var(--b2);border-radius:14px;overflow:hidden">'+items+'</div></div>';
+  }).join('');
+
+  content.innerHTML='<div style="background:linear-gradient(135deg,var(--c1),var(--c2));border:1px solid var(--b1);border-radius:20px;padding:20px;margin-bottom:12px;position:relative;overflow:hidden"><div style="position:absolute;top:-30px;right:-30px;width:140px;height:140px;background:radial-gradient(circle,rgba(245,158,11,.08),transparent 70%);pointer-events:none"></div><div style="font-family:\'DM Mono\',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:'+ph.color+';margin-bottom:5px">'+ph.days+'</div><div style="font-family:\'Syne\',sans-serif;font-size:30px;font-weight:800;letter-spacing:-1px;line-height:1;color:var(--t1);margin-bottom:4px">'+ph.title+'</div><div style="font-size:12px;color:var(--t2);margin-bottom:12px">'+ph.sub+'</div><div style="display:flex;gap:6px;flex-wrap:wrap">'+kpisHTML+'</div></div><div style="background:rgba(245,158,11,.06);border:1px solid var(--b1);border-left:3px solid var(--gold);border-radius:0 12px 12px 0;padding:12px 14px;margin-bottom:12px"><div style="font-family:\'DM Mono\',monospace;font-size:9px;color:var(--gold);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px">Focus this phase</div><div style="font-size:12px;color:var(--t1);line-height:1.65">'+ph.focus+'</div></div>'+sectionsHTML+'<div style="background:rgba(239,68,68,.06);border:1px solid rgba(239,68,68,.18);border-radius:12px;padding:12px 14px;margin-top:4px"><div style="font-family:\'DM Mono\',monospace;font-size:9px;color:var(--re2);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px">Remember</div><div style="font-size:11px;color:#FCA5A5;line-height:1.65">'+ph.warning+'</div></div>';
+}
+
+function renderMoney(){
+  document.getElementById('rev-adsense').textContent='€'+(S.rev.adsense||0).toLocaleString();
+  document.getElementById('rev-affiliate').textContent='€'+(S.rev.affiliate||0).toLocaleString();
+  document.getElementById('rev-ugc').textContent='€'+(S.rev.ugc||0).toLocaleString();
+  document.getElementById('rev-products').textContent='€'+(S.rev.products||0).toLocaleString();
+}
+
+function saveRev(){
+  [['r-adsense','adsense'],['r-affiliate','affiliate'],['r-ugc','ugc'],['r-products','products']].forEach(function(pair){
+    var v=parseInt(document.getElementById(pair[0]).value);
+    if(!isNaN(v))S.rev[pair[1]]=v;
+    document.getElementById(pair[0]).value='';
+  });
+  sv();renderMoney();
+}
+
+function cp(btnId, text){
+  navigator.clipboard.writeText(text.trim()).then(function(){
+    var btn=document.getElementById(btnId);
+    var orig=btn.textContent;
+    btn.textContent='Copied!';
+    setTimeout(function(){btn.textContent=orig;},2000);
+  });
+}
+
+ld();renderToday();renderVideos();renderPlanPage();renderMoney();
+</script>
+</body>
+</html>
